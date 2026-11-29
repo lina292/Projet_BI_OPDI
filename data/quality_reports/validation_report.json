@@ -1,0 +1,121 @@
+{
+  "generated_at": "2026-11-29T14:48:02.763960+00:00",
+  "total_checks": 10,
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "file_name": "flight_list_202609.parquet",
+      "dataset": "flight_list",
+      "check_name": "schema_completeness",
+      "passed": true,
+      "message": "All 11 required columns present. 5 extra columns.",
+      "details": {
+        "extra": [
+          "adep_p",
+          "ades_p",
+          "icao24",
+          "icao_aircraft_class",
+          "model"
+        ]
+      }
+    },
+    {
+      "file_name": "flight_list_202609.parquet",
+      "dataset": "flight_list",
+      "check_name": "row_count_positive",
+      "passed": true,
+      "message": "1,639,154 rows",
+      "details": {
+        "row_count": 1639154
+      }
+    },
+    {
+      "file_name": "flight_events_20260927_20261007.parquet",
+      "dataset": "flight_events",
+      "check_name": "schema_completeness",
+      "passed": true,
+      "message": "All 8 required columns present. 2 extra columns.",
+      "details": {
+        "extra": [
+          "info",
+          "source"
+        ]
+      }
+    },
+    {
+      "file_name": "flight_events_20260927_20261007.parquet",
+      "dataset": "flight_events",
+      "check_name": "row_count_positive",
+      "passed": true,
+      "message": "5,163,617 rows",
+      "details": {
+        "row_count": 5163617
+      }
+    },
+    {
+      "file_name": "measurements_20260927_20261007.parquet",
+      "dataset": "measurements",
+      "check_name": "schema_completeness",
+      "passed": true,
+      "message": "All 5 required columns present. 0 extra columns.",
+      "details": {
+        "extra": []
+      }
+    },
+    {
+      "file_name": "measurements_20260927_20261007.parquet",
+      "dataset": "measurements",
+      "check_name": "row_count_positive",
+      "passed": true,
+      "message": "6,750,828 rows",
+      "details": {
+        "row_count": 6750828
+      }
+    },
+    {
+      "file_name": "flight_events_20260927_20261007.parquet",
+      "dataset": "flight_events",
+      "check_name": "referential_integrity_flight_id_to_id",
+      "passed": true,
+      "message": "FK coverage: 100.00% (209,807/209,807), orphans: 0",
+      "details": {
+        "parent_file": "flight_list_202609.parquet",
+        "total_fk_values": 209807,
+        "matched": 209807,
+        "orphans": 0,
+        "coverage_pct": 100.0
+      }
+    },
+    {
+      "file_name": "measurements_20260927_20261007.parquet",
+      "dataset": "measurements",
+      "check_name": "referential_integrity_event_id_to_id",
+      "passed": true,
+      "message": "FK coverage: 100.00% (3,375,414/3,375,414), orphans: 0",
+      "details": {
+        "parent_file": "flight_events_20260927_20261007.parquet",
+        "total_fk_values": 3375414,
+        "matched": 3375414,
+        "orphans": 0,
+        "coverage_pct": 100.0
+      }
+    },
+    {
+      "file_name": "airports.csv",
+      "dataset": "airports",
+      "check_name": "file_exists",
+      "passed": true,
+      "message": "File exists",
+      "details": {}
+    },
+    {
+      "file_name": "runways.csv",
+      "dataset": "runways",
+      "check_name": "file_exists",
+      "passed": true,
+      "message": "File exists",
+      "details": {}
+    }
+  ]
+}

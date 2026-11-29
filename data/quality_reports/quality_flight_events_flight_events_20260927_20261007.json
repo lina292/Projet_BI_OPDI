@@ -1,0 +1,96 @@
+{
+  "file_name": "flight_events_20260927_20261007.parquet",
+  "dataset": "flight_events",
+  "generated_at": "2026-11-29T12:22:01.327621+00:00",
+  "total_rows": 5163617,
+  "metrics": [
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_id",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/5,163,617 NULL values in id"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_flight_id",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/5,163,617 NULL values in flight_id"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_event_time",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/5,163,617 NULL values in event_time"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_event_type",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/5,163,617 NULL values in event_type"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_latitude",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/5,163,617 NULL values in latitude"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_longitude",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/5,163,617 NULL values in longitude"
+    },
+    {
+      "rule": "RG-04",
+      "metric_name": "multi_take-off_flights",
+      "value": 5262,
+      "threshold": null,
+      "passed": null,
+      "details": "5,262 flights with multiple 'take-off' events (will use MIN/MAX)"
+    },
+    {
+      "rule": "RG-04",
+      "metric_name": "multi_landing_flights",
+      "value": 2041,
+      "threshold": null,
+      "passed": null,
+      "details": "2,041 flights with multiple 'landing' events (will use MIN/MAX)"
+    },
+    {
+      "rule": "RG-05",
+      "metric_name": "events_with_info_json",
+      "value": 461730,
+      "threshold": null,
+      "passed": null,
+      "details": "461,730/5,163,617 events have non-empty 'info' JSON field"
+    },
+    {
+      "rule": "RG-05",
+      "metric_name": "airport_surface_events",
+      "value": 458980,
+      "threshold": null,
+      "passed": null,
+      "details": "458,980 airport surface events (should contain osm_airport, osm_ref, etc.)"
+    },
+    {
+      "rule": "RG-05",
+      "metric_name": "info_json_parseable_sample",
+      "value": 5,
+      "threshold": null,
+      "passed": null,
+      "details": "5/5 sampled info fields are valid JSON"
+    }
+  ]
+}

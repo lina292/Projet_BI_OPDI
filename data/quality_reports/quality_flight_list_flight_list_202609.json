@@ -1,0 +1,136 @@
+{
+  "file_name": "flight_list_202609.parquet",
+  "dataset": "flight_list",
+  "generated_at": "2026-11-29T12:22:02.172931+00:00",
+  "total_rows": 1639154,
+  "metrics": [
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_id",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/1,639,154 NULL values in id"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_dof",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/1,639,154 NULL values in dof"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_callsign",
+      "value": 8.17,
+      "threshold": null,
+      "passed": null,
+      "details": "133,849/1,639,154 NULL values in callsign"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_adep",
+      "value": 44.78,
+      "threshold": null,
+      "passed": null,
+      "details": "734,072/1,639,154 NULL values in adep"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_ades",
+      "value": 41.64,
+      "threshold": null,
+      "passed": null,
+      "details": "682,518/1,639,154 NULL values in ades"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_flt_id",
+      "value": 12.15,
+      "threshold": null,
+      "passed": null,
+      "details": "199,196/1,639,154 NULL values in flt_id"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_registration",
+      "value": 21.97,
+      "threshold": null,
+      "passed": null,
+      "details": "360,090/1,639,154 NULL values in registration"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_typecode",
+      "value": 22.28,
+      "threshold": null,
+      "passed": null,
+      "details": "365,152/1,639,154 NULL values in typecode"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_icao_operator",
+      "value": 55.7,
+      "threshold": null,
+      "passed": null,
+      "details": "913,063/1,639,154 NULL values in icao_operator"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_first_seen",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/1,639,154 NULL values in first_seen"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_last_seen",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/1,639,154 NULL values in last_seen"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "empty_string_callsign",
+      "value": 65347,
+      "threshold": null,
+      "passed": null,
+      "details": "65,347 empty strings in callsign (will be converted to NULL)"
+    },
+    {
+      "rule": "RG-03",
+      "metric_name": "short_fragments_lt_5min",
+      "value": 44491,
+      "threshold": null,
+      "passed": null,
+      "details": "44,491/1,639,154 flights with duration < 5 min"
+    },
+    {
+      "rule": "RG-03",
+      "metric_name": "long_outliers_gt_720min",
+      "value": 751,
+      "threshold": null,
+      "passed": null,
+      "details": "751/1,639,154 flights with duration > 720 min (12h)"
+    },
+    {
+      "rule": "RG-03",
+      "metric_name": "negative_durations",
+      "value": 0,
+      "threshold": 0,
+      "passed": true,
+      "details": "0 flights with negative duration"
+    },
+    {
+      "rule": "RG-03",
+      "metric_name": "duration_distribution",
+      "value": 61.4,
+      "threshold": null,
+      "passed": null,
+      "details": "min=0.2, median=61.4, P95=203.2, max=43199.9 min"
+    }
+  ]
+}

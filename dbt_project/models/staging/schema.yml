@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_flights
+    description: "Vols nettoyés issus de OPDI flight_list (IDs normalisés en VARCHAR)."
+    columns:
+      - name: flight_id
+        tests:
+          - not_null
+          - unique:
+              config:
+                severity: warn
+                # Les IDs OPDI ne sont uniques qu'au sein d'un lot mensuel.
+                # Des doublons inter-fichiers sont attendus (1088 constatés sur 2026-09).
+      - name: dof
+        tests:
+          - not_null
+      - name: first_seen
+        tests:
+          - not_null
+      - name: last_seen
+        tests:
+          - not_null
+
+  - name: stg_flight_events
+    description: "Événements 4D nettoyés issus de OPDI flight_events avec champs JSON extraits."
+    columns:
+      - name: event_id
+        tests:
+          - not_null
+          - unique
+      - name: flight_id
+        tests:
+          - not_null
+      - name: event_type
+        tests:
+          - not_null
+
+  - name: stg_measurements
+    description: "Mesures associées aux événements OPDI (Distance flown, Time Passed)."
+    columns:
+      - name: measurement_id
+        tests:
+          - not_null
+      - name: event_id
+        tests:
+          - not_null
+
+  - name: stg_airports
+    description: "Référentiel des aéroports OurAirports."
+    columns:
+      - name: airport_code
+        tests:
+          - not_null
+          - unique

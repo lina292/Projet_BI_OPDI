@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: mart_flights
+    description: "Table mart principale au grain vol avec métriques de roulage, vol et distance."
+    columns:
+      - name: flight_id
+        tests:
+          - not_null
+          - unique:
+              config:
+                severity: warn
+                # Les IDs OPDI ne sont uniques qu'au sein d'un lot mensuel.
+                # Des doublons inter-fichiers sont attendus (1088 constatés sur 2026-09).
+      - name: dof
+        tests:
+          - not_null
+
+  - name: mart_airport_daily_kpis
+    description: "KPI quotidiens par aéroport (mouvements, taxi-out, taxi-in, occupation piste)."
+    columns:
+      - name: dof
+        tests:
+          - not_null
+      - name: airport_code
+        tests:
+          - not_null
+
+  - name: mart_route_kpis
+    description: "KPI agrégés par route origine-destination (adep -> ades)."
+    columns:
+      - name: departure_airport
+        tests:
+          - not_null
+      - name: arrival_airport
+        tests:
+          - not_null

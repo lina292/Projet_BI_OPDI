@@ -1,0 +1,10 @@
+opdi_aviation_bi:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'C:/Users/dell/OneDrive/Desktop/Projet_BI/data/warehouse/airline_warehouse.duckdb'
+      schema: 'dbt_analytics'
+      threads: 4
+      settings:
+        memory_limit: '4GB'

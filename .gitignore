@@ -1,0 +1,44 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# dbt
+target/
+dbt_packages/
+
+# Logs
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+.DS_Store
+Thumbs.db
+
+# Données brutes et intermédiaires
+data/raw/
+data/staging/
+
+# Base de données volumineuse
+data/warehouse/*.duckdb
+
+# Fichier métier volumineux
+data/processed/business_ready/
+
+# Résultats et modèles générés
+ml/results/
+ml/saved_models/
+
+
+
+data/processed/powerbi/fact_flights.parquet

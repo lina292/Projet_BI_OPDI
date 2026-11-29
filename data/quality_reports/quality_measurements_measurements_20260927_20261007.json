@@ -1,0 +1,40 @@
+{
+  "file_name": "measurements_20260927_20261007.parquet",
+  "dataset": "measurements",
+  "generated_at": "2026-11-29T12:22:02.270141+00:00",
+  "total_rows": 6750828,
+  "metrics": [
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_id",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/6,750,828 NULL values in id"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_event_id",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/6,750,828 NULL values in event_id"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_measurement_type",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/6,750,828 NULL values in measurement_type"
+    },
+    {
+      "rule": "RG-02",
+      "metric_name": "null_rate_measurement_value",
+      "value": 0.0,
+      "threshold": null,
+      "passed": null,
+      "details": "0/6,750,828 NULL values in measurement_value"
+    }
+  ]
+}
