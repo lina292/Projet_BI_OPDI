@@ -42,3 +42,13 @@ ml/saved_models/
 
 
 data/processed/powerbi/fact_flights.parquet
+
+dbt_project/.user.yml
+
+# Plateforme Web (Frontend / Chat / Auth)
+frontend/node_modules/
+frontend/dist/
+backend/chat_history.json
+backend/auth.db
+backend/.jwt_secret
+backend/state/

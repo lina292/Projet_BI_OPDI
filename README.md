@@ -51,7 +51,10 @@ Le projet est organisé en plusieurs modules :
 | `airflow/` | DAGs et orchestration des traitements |
 | `ml/` | Préparation des données, modèles et évaluation Machine Learning |
 | `powerbi/` | Scripts liés à la préparation et à l'inspection des données Power BI |
-| `tests/` | Tests automatisés du pipeline et du Data Warehouse |
+| `power_bi/` | Rapport Power BI Desktop (`.pbix`) |
+| `backend/` | API REST FastAPI, authentification JWT/RBAC, services DuckDB/ML/Power BI/IA |
+| `frontend/` | Application web React + Vite (`src/`, build `dist/`, configuration Nginx/Docker) |
+| `tests/` | Tests automatisés du pipeline, du Data Warehouse et de la plateforme web |
 | `configuration/` | Fichiers de configuration |
 | `docs/` | Documentation fonctionnelle et technique |
 | `data/` | Données sources, intermédiaires et résultats des traitements |
@@ -277,6 +280,7 @@ La documentation technique et fonctionnelle est disponible dans le dossier `docs
 - `DATA_SOURCE_ANALYSIS.md` : analyse de la source de données.
 - `DATA_WAREHOUSE_DESIGN.md` : conception du Data Warehouse.
 - `INITIAL_ARCHITECTURE.md` : architecture initiale du projet.
+- `WEB_PLATFORM_GUIDE.md` : guide complet de lancement et de configuration de la plateforme web **OPDI – Aviation Intelligence** (`backend/` FastAPI + `frontend/` React).
 
 ## 14. État du projet
 
