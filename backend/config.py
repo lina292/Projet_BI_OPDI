@@ -72,7 +72,7 @@ def get_config() -> PlatformConfig:
         ml_results_dir=PROJECT_ROOT / "ml" / "results",
         pbix_path=_resolve_path(
             os.getenv("POWERBI_PBIX_PATH"),
-            PROJECT_ROOT / "power_bi" / "projet_powerbi (2).pbix",
+            PROJECT_ROOT / "power_bi" / "projet_powerbi (1) (1).pbix",
         ),
         frontend_dist_dir=PROJECT_ROOT / "frontend" / "dist",
         auth_db_path=_resolve_path(

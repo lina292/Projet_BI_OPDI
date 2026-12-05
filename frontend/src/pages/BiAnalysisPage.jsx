@@ -88,6 +88,8 @@ export default function BiAnalysisPage({ onNavigate, currentUser }) {
   const [eventsData, setEventsData] = useState(null);
   const [evCountryFilter, setEvCountryFilter] = useState("");
   const [eventTypeFilter, setEventTypeFilter] = useState("");
+  const [mlForecastData, setMlForecastData] = useState(null);
+  const [mlAnomaliesData, setMlAnomaliesData] = useState(null);
 
   const loadPowerBiEmbed = async (statusObj) => {
     if (!statusObj?.embed_configured) return;
@@ -201,6 +203,15 @@ export default function BiAnalysisPage({ onNavigate, currentUser }) {
         } else if (activeTab === "evenements") {
           const res = await api.biEvenements(eventTypeFilter, evCountryFilter);
           if (!cancelled) setEventsData(res);
+        } else if (activeTab === "machine-learning") {
+          const [forecastRes, anomaliesRes] = await Promise.all([
+            api.mlForecast(),
+            api.mlAnomalies({ limit: 50, offset: 0 }),
+          ]);
+          if (!cancelled) {
+            setMlForecastData(forecastRes);
+            setMlAnomaliesData(anomaliesRes);
+          }
         }
       } catch (err) {
         if (!cancelled) setError(err.message);
@@ -209,11 +220,7 @@ export default function BiAnalysisPage({ onNavigate, currentUser }) {
       }
     };
 
-    if (activeTab === "machine-learning") {
-      setLoading(false);
-    } else {
-      loadTab();
-    }
+    loadTab();
 
     return () => {
       cancelled = true;
@@ -230,8 +237,6 @@ export default function BiAnalysisPage({ onNavigate, currentUser }) {
     eventTypeFilter,
   ]);
 
-  const pbixIncompletePage = pbiStatus?.pbix?.pages?.find((p) => p.status === "incomplete");
-
   return (
     <div className="stack-20">
       {/* Power BI Integration Header Card */}
@@ -245,7 +250,7 @@ export default function BiAnalysisPage({ onNavigate, currentUser }) {
               <h2 className="card-title">OPDI – Plateforme BI aéronautique (5 pages Power BI)</h2>
               <p className="card-subtitle">
                 Source inspectée :{" "}
-                <code>{pbiStatus?.pbix?.pbix_path_relative || "power_bi/projet_powerbi (2).pbix"}</code>{" "}
+                <code>{pbiStatus?.pbix?.pbix_path_relative || "power_bi/projet_powerbi (1) (1).pbix"}</code>{" "}
                 {pbiStatus?.pbix?.pbix_found
                   ? `(${pbiStatus.pbix.pbix_size_mb} Mo • ${pbiStatus.pbix.pages.length} pages conservées sans modification)`
                   : ""}
@@ -305,7 +310,8 @@ export default function BiAnalysisPage({ onNavigate, currentUser }) {
             }}
           >
             <div style={{ fontWeight: 700, marginBottom: 8 }}>
-              Pages inspectées dans <code>projet_powerbi (2).pbix</code> :
+              Pages inspectées dans{" "}
+              <code>{pbiStatus?.pbix?.pbix_filename || "projet_powerbi (1) (1).pbix"}</code> :
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 14 }}>
               {(pbiStatus?.pbix?.pages || []).map((p) => (
@@ -1039,34 +1045,127 @@ export default function BiAnalysisPage({ onNavigate, currentUser }) {
                 </div>
               )}
 
-              {/* PAGE 5 PBIX : PREVISIONS ET ANOMALIES (INCOMPLETE IN PBIX) */}
+              {/* PAGE 5 PBIX : PREVISIONS ET ANOMALIES */}
               {activeTab === "machine-learning" && (
-                <div className="card">
-                  <div className="notice-banner" style={{ marginBottom: 18 }}>
-                    <AlertCircle size={20} color="#B45309" />
-                    <div>
-                      <strong>Page Power BI « {pbixIncompletePage?.pbix_display_name || "Prévisions et anomalies"} » encore incomplète dans le .pbix</strong>
-                      <div style={{ marginTop: 6, color: "var(--color-text-muted)" }}>
-                        L'inspection de <code>power_bi/projet_powerbi (2).pbix</code> confirme que cette 5ᵉ page
-                        ne contient actuellement que le menu de navigation et le titre ({pbixIncompletePage?.total_visuals ?? 3} éléments, 0 graphique).
-                        Conformément à vos consignes, le fichier <code>.pbix</code> n'a pas été modifié.
-                      </div>
-                    </div>
+                <div className="stack-20">
+                  <div className="card" style={{ padding: "14px 20px" }}>
+                    <h2 className="card-title" style={{ fontSize: 17 }}>
+                      OPDI – Plateforme BI aéronautique | Prévisions et détections des anomalies
+                    </h2>
                   </div>
 
-                  <p style={{ color: "var(--color-text-muted)", fontSize: 14, marginBottom: 18 }}>
-                    Les indicateurs de perturbation, les résultats Isolation Forest et les prévisions Ridge sont
-                    disponibles et détaillés dans la page dédiée <strong>Anticipation des perturbations</strong>.
-                  </p>
+                  <div className="card">
+                    <div className="card-header">
+                      <h3 className="card-title">Trafic quotidien et moyenne mobile sur 7 jours</h3>
+                    </div>
+                    {mlForecastData?.available ? (
+                      <div style={{ width: "100%", height: 330 }}>
+                        <ResponsiveContainer>
+                          <LineChart data={mlForecastData.series || []}>
+                            <CartesianGrid strokeDasharray="3 3" stroke="#E9ECEF" />
+                            <XAxis dataKey="date" tickFormatter={(value) => String(value).slice(5)} tick={{ fontSize: 11 }} />
+                            <YAxis tickFormatter={formatNumber} tick={{ fontSize: 11 }} />
+                            <Tooltip formatter={(value, name) => [formatNumber(value), name]} />
+                            <Legend />
+                            <Line
+                              type="monotone"
+                              dataKey="total_flights"
+                              name="Trafic quotidien"
+                              stroke="#7B1E2B"
+                              strokeWidth={2.2}
+                              dot={false}
+                            />
+                            <Line
+                              type="monotone"
+                              dataKey="rolling_7d_mean"
+                              name="Moyenne mobile sur 7 jours"
+                              stroke="#C05766"
+                              strokeWidth={2}
+                              dot={false}
+                            />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      </div>
+                    ) : (
+                      <div className="notice-banner">
+                        <AlertCircle size={18} color="#7B1E2B" />
+                        <span>
+                          {mlForecastData?.message || "Les données réelles de prévision de trafic ne sont pas disponibles."}
+                        </span>
+                      </div>
+                    )}
+                  </div>
 
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={() => onNavigate("anticipation-perturbations")}
-                  >
-                    <Cpu size={16} />
-                    <span>Ouvrir Anticipation des perturbations</span>
-                  </button>
+                  {mlAnomaliesData?.available ? (
+                    <div className="pbix-ml-grid">
+                      <div className="card">
+                        <div className="card-header">
+                          <h3 className="card-title">Nb Anomalies</h3>
+                        </div>
+                        <div style={{ width: "100%", height: 330 }}>
+                          <ResponsiveContainer>
+                            <BarChart data={mlAnomaliesData.aggregations?.by_day || []}>
+                              <CartesianGrid strokeDasharray="3 3" stroke="#E9ECEF" />
+                              <XAxis dataKey="date" tickFormatter={(value) => String(value).slice(5)} tick={{ fontSize: 11 }} />
+                              <YAxis tickFormatter={formatNumber} tick={{ fontSize: 11 }} />
+                              <Tooltip formatter={(value) => [formatNumber(value), "Anomalies"]} />
+                              <Bar dataKey="anomalies" name="Nb Anomalies" fill="#922B3E" radius={[5, 5, 0, 0]} />
+                            </BarChart>
+                          </ResponsiveContainer>
+                        </div>
+                      </div>
+
+                      <div className="card">
+                        <div className="card-header">
+                          <h3 className="card-title">Détail des vols atypiques (Isolation Forest)</h3>
+                        </div>
+                        <div className="table-wrap" style={{ maxHeight: 330, overflowY: "auto" }}>
+                          <table className="data-table">
+                            <thead>
+                              <tr>
+                                <th>Vol</th>
+                                <th>Départ</th>
+                                <th>Arrivée</th>
+                                <th>Durée observée (min)</th>
+                                <th>Segments de niveau</th>
+                                <th>Score d’anomalie</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {(mlAnomaliesData.flights?.items || []).map((flight) => (
+                                <tr key={`${flight.flight_id}-${flight.dof}`}>
+                                  <td>{flight.flight_id ?? "—"}</td>
+                                  <td>{flight.adep || "—"}</td>
+                                  <td>{flight.ades || "—"}</td>
+                                  <td>{formatNumber(flight.observed_duration_min)}</td>
+                                  <td>{formatNumber(flight.level_segment_count)}</td>
+                                  <td>
+                                    {flight.anomaly_score !== null &&
+                                    flight.anomaly_score !== undefined &&
+                                    Number.isFinite(Number(flight.anomaly_score))
+                                      ? Number(flight.anomaly_score).toFixed(4)
+                                      : "—"}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                          {mlAnomaliesData.flights?.items?.length === 0 && (
+                            <p style={{ color: "var(--color-text-muted)", margin: 12 }}>
+                              Aucun vol atypique disponible.
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="notice-banner">
+                      <AlertCircle size={18} color="#7B1E2B" />
+                      <span>
+                        {mlAnomaliesData?.message || "Les résultats réels de détection d’anomalies ne sont pas disponibles."}
+                      </span>
+                    </div>
+                  )}
                 </div>
               )}
             </>

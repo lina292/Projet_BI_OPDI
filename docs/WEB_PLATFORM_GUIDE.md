@@ -2,12 +2,12 @@
 
 ## 1. Architecture de la plateforme
 
-La plateforme web **AirAnalytics / OPDI – Aviation Intelligence** s'appuie directement sur les livrables existants du projet (`data/warehouse/airline_warehouse.duckdb`, `ml/data/`, `ml/results/`, `power_bi/projet_powerbi (2).pbix`) sans modifier les pipelines ETL, dbt, Airflow, les modèles ML ni le fichier `.pbix`.
+La plateforme web **AirAnalytics / OPDI – Aviation Intelligence** s'appuie directement sur les livrables existants du projet (`data/warehouse/airline_warehouse.duckdb`, `ml/data/`, `ml/results/`, `power_bi/projet_powerbi (1) (1).pbix`) sans modifier les pipelines ETL, dbt, Airflow, les modèles ML ni le fichier `.pbix`.
 
 - **Backend (`backend/`)** : API REST Python / FastAPI connectée en lecture seule à DuckDB et aux artefacts Machine Learning, avec authentification JWT et contrôle d'accès par rôle (RBAC) stocké dans une base SQLite séparée (`backend/auth.db`).
   - `backend/main.py` : endpoints REST protégés par rôle et service du build frontend.
   - `backend/auth.py` & `backend/services/auth_service.py` : hachage `scrypt`, jetons JWT avec expiration, isolation par rôle et création sécurisée du premier administrateur (`backend/create_admin.py` ou formulaire initial).
-  - `backend/services/bi_service.py` : KPI globaux et miroirs DuckDB pour les 4 pages terminées du `.pbix`.
+  - `backend/services/bi_service.py` : KPI globaux et miroirs DuckDB pour les cinq pages du rapport.
   - `backend/services/role_space_service.py` : espaces isolés **Responsable d'aéroport** (`airport_code`) et **Responsable de compagnie aérienne** (`operator_code`).
   - `backend/services/powerbi_service.py` : inspection en lecture seule du `.pbix`, URL d'incorporation sécurisée et génération de jeton Power BI Embedded API (Service Principal Azure AD).
   - `backend/services/ml_service.py` : lecture des résultats Isolation Forest et Ridge Regression.
@@ -87,7 +87,7 @@ docker compose up --build
 
 ### Power BI Service (Analyse BI)
 Sans configuration, le mode miroir DuckDB reste actif par défaut. Pour activer le véritable rapport Power BI interactif :
-1. Publier `power_bi/projet_powerbi (2).pbix` sur votre espace de travail Power BI Service.
+1. Publier `power_bi/projet_powerbi (1) (1).pbix` sur votre espace de travail Power BI Service.
 2. **Option URL portail :** renseigner `POWERBI_EMBED_URL=...` (jamais *Publier sur le web* pour un rapport privé).
 3. **Option Power BI Embedded API (Service Principal Microsoft Entra ID) :** renseigner `POWERBI_TENANT_ID`, `POWERBI_CLIENT_ID`, `POWERBI_CLIENT_SECRET`, `POWERBI_WORKSPACE_ID` et `POWERBI_REPORT_ID`.
 

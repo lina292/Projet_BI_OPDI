@@ -39,8 +39,8 @@ EXPECTED_PAGE_DETAILS = {
     "52b714c4bb84b5135c20": {
         "slug": "previsions-anomalies",
         "label": "Prévisions et anomalies",
-        "description": "Page présente dans le fichier .pbix mais encore incomplète (contient uniquement le bandeau et le menu de navigation).",
-        "status": "incomplete",
+        "description": "Trafic quotidien et moyenne mobile sur 7 jours, nombre d'anomalies par jour et détail des vols atypiques détectés par Isolation Forest.",
+        "status": "complete",
     },
 }
 
@@ -68,7 +68,7 @@ def inspect_pbix_metadata() -> dict[str, Any]:
         return {
             "pbix_found": False,
             "pbix_filename": pbix_path.name,
-            "pbix_path_relative": "power_bi/projet_powerbi (2).pbix",
+            "pbix_path_relative": f"power_bi/{pbix_path.name}",
             "pages": [],
         }
 
@@ -98,6 +98,16 @@ def inspect_pbix_metadata() -> dict[str, Any]:
                             title_txt = raw_val.strip("'") if isinstance(raw_val, str) else str(raw_val)
                         except (KeyError, IndexError, TypeError):
                             title_txt = None
+                    if not title_txt:
+                        query_state = vj.get("visual", {}).get("query", {}).get("queryState", {})
+                        for role in query_state.values():
+                            for projection in role.get("projections", []):
+                                measure = projection.get("field", {}).get("Measure", {}).get("Property")
+                                if measure:
+                                    title_txt = measure
+                                    break
+                            if title_txt:
+                                break
                     if vtype not in {"shape", "pageNavigator", "bookmarkNavigator"}:
                         visuals.append({"type": vtype, "title": title_txt or vtype})
 
@@ -168,7 +178,7 @@ def get_powerbi_integration_status() -> dict[str, Any]:
         mode = "local_warehouse_mirror"
         status_message = (
             "Power BI Service n'est pas encore configuré dans .env. "
-            "Le mode miroir DuckDB reste actif par défaut pour consulter les 4 pages terminées."
+            "Le mode miroir DuckDB reste actif par défaut pour consulter les 5 pages du rapport."
         )
 
     return {
@@ -187,7 +197,7 @@ def get_powerbi_integration_status() -> dict[str, Any]:
             "ou un jeton d'incorporation Power BI Embedded généré côté serveur."
         ),
         "setup_steps": [
-            "1. Ouvrir power_bi/projet_powerbi (2).pbix dans Power BI Desktop et le publier vers votre espace de travail Power BI Service.",
+            "1. Ouvrir power_bi/projet_powerbi (1) (1).pbix dans Power BI Desktop et le publier vers votre espace de travail Power BI Service.",
             "2. Option A (rapide) : dans Power BI Service, cliquer sur Fichier -> Incorporer le rapport -> Site web ou portail, puis copier l'URL dans POWERBI_EMBED_URL (.env).",
             "3. Option B (Power BI Embedded API) : créer un Service Principal Microsoft Entra ID autorisé sur le workspace Power BI et renseigner POWERBI_TENANT_ID, POWERBI_CLIENT_ID, POWERBI_CLIENT_SECRET, POWERBI_WORKSPACE_ID et POWERBI_REPORT_ID dans .env.",
             "4. Redémarrer le backend FastAPI : l'affichage Power BI interactif s'activera automatiquement tout en conservant le mode miroir DuckDB en secours.",

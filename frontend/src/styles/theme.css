@@ -298,6 +298,12 @@ textarea {
   gap: 20px;
 }
 
+.pbix-ml-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 20px;
+}
+
 .card,
 .kpi-card,
 .hero-card {
@@ -702,6 +708,7 @@ textarea {
   }
   .grid-2,
   .grid-asym,
+  .pbix-ml-grid,
   .chat-shell {
     grid-template-columns: minmax(0, 1fr);
     height: auto;

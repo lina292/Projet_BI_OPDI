@@ -141,8 +141,13 @@ def test_bi_5_pages_and_ml_data_fidelity(env_client: TestClient) -> None:
     assert pbi.status_code == 200
     pages = pbi.json()["pbix"]["pages"]
     assert len(pages) == 5
-    incomplete = [p for p in pages if p["status"] == "incomplete"]
-    assert len(incomplete) == 1
+    assert pbi.json()["pbix"]["pbix_filename"] == "projet_powerbi (1) (1).pbix"
+    assert all(p["status"] == "complete" for p in pages)
+    ml_page = pages[4]
+    assert ml_page["label"] == "Prévisions et anomalies"
+    assert {"type": "lineChart", "title": "Trafic quotidien et moyenne mobile sur 7 jours"} in ml_page["data_visuals"]
+    assert {"type": "clusteredColumnChart", "title": "Nb Anomalies"} in ml_page["data_visuals"]
+    assert {"type": "tableEx", "title": "Détail des vols atypiques (Isolation Forest)"} in ml_page["data_visuals"]
 
     anom = env_client.get("/api/ml/anomalies?limit=10")
     assert anom.status_code == 200
